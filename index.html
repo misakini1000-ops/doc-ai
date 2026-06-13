@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문서AI — 기업 내부 문서 검색, 86,266건 · 0.8초</title>
+<meta name="description" content="기업 내부 문서를 1초 만에 검색하는 온프레미스 AI 솔루션. 구축 3일, 월 50만원부터.">
+<style>
+  :root {
+    --bg: #080c12; --surface: #111820; --surface2: #192030;
+    --border: #253040; --text: #e4e8f0; --text2: #7a8ca0;
+    --accent: #7c3aed; --accent2: #a78bfa; --green: #10b981;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Pretendard', sans-serif; line-height: 1.7; }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 28px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent2); }
+  .btn { padding: 12px 26px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; border: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent2); }
+  .hero { padding: 80px 0 60px; text-align: center; }
+  .hero h1 { font-size: 48px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.2; margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--accent2); }
+  .hero .lede { font-size: 19px; color: var(--text2); max-width: 600px; margin: 0 auto 32px; }
+
+  .section { padding: 72px 0; }
+  .section h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .section .sub { color: var(--text2); font-size: 17px; margin-bottom: 40px; }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .feat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; }
+  .feat .icon { font-size: 28px; margin-bottom: 10px; }
+  .feat h3 { font-size: 18px; margin-bottom: 6px; }
+  .feat p { font-size: 14px; color: var(--text2); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: center; }
+  .stat { background: var(--surface2); border: 1px solid var(--accent); border-radius: var(--radius); padding: 32px; }
+  .stat .num { font-size: 42px; font-weight: 800; color: var(--accent2); }
+  .stat .label { font-size: 15px; color: var(--text2); margin-top: 4px; }
+
+  /* Pricing Table */
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .plan { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; text-align: center; }
+  .plan.featured { border-color: var(--accent); background: var(--surface2); }
+  .plan h3 { font-size: 20px; margin-bottom: 8px; }
+  .plan .price { font-size: 36px; font-weight: 800; color: var(--accent2); margin: 16px 0 4px; }
+  .plan .period { font-size: 14px; color: var(--text2); margin-bottom: 20px; }
+  .plan ul { text-align: left; font-size: 14px; color: var(--text2); list-style: none; margin-bottom: 24px; }
+  .plan ul li { padding: 6px 0; }
+  .plan ul li::before { content: "✓ "; color: var(--green); font-weight: bold; }
+
+  /* ROI box */
+  .roi-box { background: var(--surface2); border: 1px solid var(--accent); border-radius: var(--radius); padding: 32px 40px; margin: 40px 0; }
+  .roi-box h3 { font-size: 22px; margin-bottom: 16px; }
+  .roi-box p { font-size: 15px; color: var(--text2); }
+  .roi-box .highlight { color: var(--green); font-weight: 700; }
+
+  /* Video embed */
+  .video-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin: 32px 0; }
+  .video-wrap iframe { width: 100%; aspect-ratio: 16/9; border: none; }
+
+  .cta-section { padding: 80px 0; text-align: center; background: var(--surface); border-radius: var(--radius); margin: 40px 0; }
+  .cta-section h2 { font-size: 34px; margin-bottom: 12px; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; font-size: 13px; color: var(--text2); }
+
+  .demo-terminal {
+    background: #0a0e18; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px 32px; margin: 0 auto 64px; max-width: 780px; font-family: 'Menlo', 'SF Mono', monospace;
+    font-size: 13px; line-height: 1.6; overflow-x: auto;
+  }
+  .demo-terminal .dim { color: var(--text2); }
+  .demo-terminal .query { color: var(--accent2); }
+  .demo-terminal .score { color: var(--green); }
+  .demo-terminal .bar { color: var(--accent2); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .features, .pricing { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">문서<span>AI</span></div>
+    <a href="#pricing" class="btn btn-outline">가격 확인</a>
+  </nav>
+
+  <section class="hero">
+    <h1>회사 문서에서<br>원하는 정보를 <em>1초 만에</em> 찾아줍니다</h1>
+    <p class="lede">
+      PDF·워드·엑셀·메일·슬랙·노션 — 모든 내부 문서를 AI가 이해합니다.<br>
+      구축 3일, 월 구독 50만원부터. 온프레미스로 데이터 유출 제로.
+    </p>
+    <a href="#contact" class="btn btn-primary" style="font-size:17px;padding:15px 36px;">무료 PoC 신청하기</a>
+  </section>
+
+  <!-- Demo Video -->
+  <div class="video-wrap">
+    <iframe src="https://www.youtube.com/embed/umplsh52_Io" 
+      title="문서AI 데모 영상" allowfullscreen></iframe>
+  </div>
+
+  <!-- Terminal Demo -->
+  <div class="demo-terminal">
+    <div class="dim">$ doc-ai search "AI 자동화 비즈니스"</div>
+    <div class="dim">╔════════════════════════════════════════╗</div>
+    <div class="dim">║  📄 문서AI · <span style="color:#10b981">86,266</span>문서 · <span style="color:#a78bfa">793ms</span>          ║</div>
+    <div class="dim">╠════════════════════════════════════════╣</div>
+    <div>║  <span class="score">1. [53.6]</span> <span class="bar">████████████████████</span></div>
+    <div class="dim">║     비즈니스 자동화 전략 리포트</div>
+    <div>║  <span class="score">2. [51.4]</span> <span class="bar">███████████████████</span></div>
+    <div class="dim">║     AI 자동화 도구 실전 도입 가이드</div>
+    <div>║  <span class="score">3. [46.0]</span> <span class="bar">█████████████████</span></div>
+    <div class="dim">║     자동화 업무 프로세스 설계 매뉴얼</div>
+    <div class="dim">╚════════════════════════════════════════╝</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats" style="margin-bottom: 20px;">
+    <div class="stat">
+      <div class="num">86,266</div>
+      <div class="label">문서 인덱싱</div>
+    </div>
+    <div class="stat">
+      <div class="num">0.8초</div>
+      <div class="label">평균 검색 속도</div>
+    </div>
+    <div class="stat">
+      <div class="num">0원</div>
+      <div class="label">클라우드 비용</div>
+    </div>
+  </div>
+
+  <!-- ROI -->
+  <div class="roi-box">
+    <h3>💡 직원 1인당 <span class="highlight">주 2.5시간</span> 절약</h3>
+    <p>
+      한국직업능력연구원 조사 기준 사무직 근로자는 하루 평균 <strong>30분</strong>을 문서 검색에 소비합니다.<br>
+      20인 규모 기업 기준 <span class="highlight">월 200시간 → 연 2,400만원</span> 상당의 인건비 절감 효과.<br>
+      문서AI 도입 비용은 월 50만원부터. <span class="highlight">투자 대비 4배 이상의 ROI</span>를 보장합니다.
+    </p>
+  </div>
+
+  <!-- Features -->
+  <section class="section">
+    <h2>왜 문서AI인가</h2>
+    <div class="features">
+      <div class="feat">
+        <div class="icon">🔍</div>
+        <h3>자연어 검색</h3>
+        <p>"작년 3분기 영업실적" 같은 일상 언어로 검색해도 AI가 의미를 이해하고 정확한 문서를 찾아줍니다.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">⚡</div>
+        <h3>10만 문서 1초 컷</h3>
+        <p>BM25 검색 엔진이 수십만 건 문서에서도 밀리초 단위 응답. Ctrl+F가 감당 못 하는 규모에서 진짜 힘을 발휘합니다.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🔒</div>
+        <h3>100% 온프레미스</h3>
+        <p>문서 데이터는 외부로 단 한 글자도 나가지 않습니다. 금융·의료·법무 등 규제 산업도 안심.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🔄</div>
+        <h3>기존 시스템 그대로</h3>
+        <p>NAS·SharePoint·Google Drive·Slack·Notion 등 어떤 문서 저장소든 건드리지 않고 연동합니다.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🌏</div>
+        <h3>한글 최적화</h3>
+        <p>한국어 형태소 분석 엔진 탑재. 복합명사·조사·용언 변화까지 정확히 처리합니다. 영문·코드도 완벽 지원.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">📡</div>
+        <h3>REST API 제공</h3>
+        <p>모든 검색 기능을 REST API로 제공합니다. 사내 포털·챗봇·업무 시스템에 바로 통합 가능.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <h2>요금제</h2>
+    <p class="sub">모든 요금제 30일 무료 PoC 포함. 연간 계약 20% 할인.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>스타터</h3>
+        <div class="price">50만원</div>
+        <div class="period">/월</div>
+        <ul>
+          <li>최대 5만 문서</li>
+          <li>사용자 10명</li>
+          <li>기본 검색 + BM25</li>
+          <li>REST API</li>
+          <li>이메일 지원</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">문의하기</a>
+      </div>
+      <div class="plan featured">
+        <h3>비즈니스 ⭐</h3>
+        <div class="price">150만원</div>
+        <div class="period">/월</div>
+        <ul>
+          <li>최대 50만 문서</li>
+          <li>사용자 무제한</li>
+          <li>의미 검색 + LLM 답변</li>
+          <li>REST API + Webhook</li>
+          <li>Slack/Teams 연동</li>
+          <li>기술 지원 (8시간 이내)</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">무료 PoC 신청</a>
+      </div>
+      <div class="plan">
+        <h3>엔터프라이즈</h3>
+        <div class="price">협의</div>
+        <div class="period">맞춤 견적</div>
+        <ul>
+          <li>문서 수 무제한</li>
+          <li>SSO / AD 연동</li>
+          <li>권한·접근 제어</li>
+          <li>감사 로그</li>
+          <li>전담 기술 매니저</li>
+          <li>SLA 99.9%</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section">
+    <h2>도입 사례</h2>
+    <div class="stats">
+      <div class="stat" style="border-color:var(--border);">
+        <div class="num">⚖️</div>
+        <div class="label" style="font-size:16px;color:var(--text);">로펌</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:8px;">판례·계약서·의견서<br>수만 건 즉시 검색</div>
+      </div>
+      <div class="stat" style="border-color:var(--border);">
+        <div class="num">🏥</div>
+        <div class="label" style="font-size:16px;color:var(--text);">의료기관</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:8px;">차트·처방기록<br>개인정보 유출 Zero</div>
+      </div>
+      <div class="stat" style="border-color:var(--border);">
+        <div class="num">🏭</div>
+        <div class="label" style="font-size:16px;color:var(--text);">제조업</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:8px;">도면·매뉴얼·품질문서<br>신입 교육시간 70%↓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <h2>3일 만에 구축, 첫 달 무료</h2>
+    <p style="font-size:17px;color:var(--text2);margin-bottom:24px;">
+      귀사 문서 100건만 공유해주시면 무료 PoC를 진행해드립니다.<br>
+      도입 문의부터 기술 검토까지 책임지고 안내합니다.
+    </p>
+    <a href="mailto:misakini1000@gmail.com?subject=[문서AI] 무료 PoC 신청" class="btn btn-primary" style="font-size:17px;padding:15px 40px;">📧 무료 PoC 신청하기</a>
+    <p style="font-size:14px;color:var(--text2);margin-top:16px;">
+      이메일: misakini1000@gmail.com<br>
+      빠른 상담: 텔레그램 @misakini1000
+    </p>
+  </section>
+
+  <footer><p>© 2026 문서AI · 온프레미스 기업용 AI 문서검색 솔루션</p></footer>
+</div>
+</body>
+</html>
